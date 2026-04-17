@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #2d89ef;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1b5fad;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .balance-box {
+            background: #eef5ff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1b5fad;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="loginPage">
+        <h2>Bank Login</h2>
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button id="loginBtn" onclick="login()">Login</button>
+        <p id="loginMessage"></p>
+    </div>
+
+    <div class="container hidden" id="dashboard">
+        <h2>Bank Dashboard</h2>
+        <div class="balance-box">
+            Balance: ₹<span id="balance">10000</span>
+        </div>
+
+        <h3>Deposit Money</h3>
+        <input type="number" id="depositAmount" placeholder="Enter deposit amount">
+        <button id="depositBtn" onclick="deposit()">Deposit</button>
+
+        <h3>Withdraw Money</h3>
+        <input type="number" id="withdrawAmount" placeholder="Enter withdraw amount">
+        <button id="withdrawBtn" onclick="withdrawMoney()">Withdraw</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        let currentBalance = 10000;
+
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const loginMessage = document.getElementById("loginMessage");
+
+            if (username === "meena" && password === "1234") {
+                document.getElementById("loginPage").classList.add("hidden");
+                document.getElementById("dashboard").classList.remove("hidden");
+                loginMessage.innerHTML = "";
+            } else {
+                loginMessage.innerHTML = "Invalid username or password";
+                loginMessage.className = "error";
+            }
+        }
+
+        function deposit() {
+            const depositAmount = parseInt(document.getElementById("depositAmount").value);
+            const message = document.getElementById("message");
+
+            if (depositAmount > 0) {
+                currentBalance += depositAmount;
+                document.getElementById("balance").innerText = currentBalance;
+                message.innerHTML = "Deposit successful!";
+                message.className = "success";
+            } else {
+                message.innerHTML = "Please enter a valid deposit amount";
+                message.className = "error";
+            }
+
+            document.getElementById("depositAmount").value = "";
+        }
+
+        function withdrawMoney() {
+            const withdrawAmount = parseInt(document.getElementById("withdrawAmount").value);
+            const message = document.getElementById("message");
+
+            if (withdrawAmount > 0 && withdrawAmount <= currentBalance) {
+                currentBalance -= withdrawAmount;
+                document.getElementById("balance").innerText = currentBalance;
+                message.innerHTML = "Withdrawal successful!";
+                message.className = "success";
+            } else if (withdrawAmount > currentBalance) {
+                message.innerHTML = "Insufficient balance!";
+                message.className = "error";
+            } else {
+                message.innerHTML = "Please enter a valid withdraw amount";
+                message.className = "error";
+            }
+
+            document.getElementById("withdrawAmount").value = "";
+        }
+    </script>
+
+</body>
+</html>
